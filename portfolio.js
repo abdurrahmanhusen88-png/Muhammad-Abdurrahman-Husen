@@ -39,6 +39,48 @@ const projects=[
  sld:['Diagram satu garis menghubungkan delapan modul dengan inverter 10 kW dan baterai litium 16 kWh.','The single-line diagram connects the eight modules to a 10 kW inverter and a 16 kWh lithium battery.']
  }}
 ];
+const residential = {
+  id:'dual', power:'5.53', first:'plan',
+  name:['PLTS Hybrid & Off-Grid','Hybrid & Off-Grid PV'],
+  stage:['Gambar untuk ditinjau','Drawings for review'],
+  blurb:[
+    'Saya membagi 11 modul di sekeliling void kaca untuk dua inverter yang melayani beban cadangan di lantai berbeda.',
+    'I laid out 11 modules around a skylight for two inverters, each serving backup loads on a different floor.'
+  ],
+  summary:[
+    'Tujuh modul terhubung ke inverter hybrid untuk beban cadangan lantai 2. Empat modul lainnya melayani sistem off-grid di lantai 3. Kedua inverter berdaya 3,6 kW.',
+    'Seven modules feed the hybrid inverter for backup loads on level 2. The other four serve the off-grid system on level 3. Both inverters are rated at 3.6 kW.'
+  ],
+  views:{
+    plan:[
+      'Hijau menandai tujuh modul hybrid. Merah menandai empat modul off-grid, termasuk O04 di bawah void kaca. Arah utara ke kanan.',
+      'Green marks the seven hybrid modules. Red marks the four off-grid modules, including O04 below the skylight on the plan. North points right.'
+    ],
+    inverter:[
+      'Tampak depan menunjukkan inverter off-grid di kiri dan hybrid di kanan. Jalur kabel horizontal berada di atas baterai dan panel proteksi.',
+      'The elevation shows the off-grid inverter on the left and the hybrid inverter on the right. The horizontal cable raceway runs above the batteries and protection panels.'
+    ],
+    sld:[
+      'Setiap sistem memiliki baterai 5 kWh dengan kabel 25 mm². Fuse DC off-Grid menggunakan dua kutub.',
+      'Each system has a 5 kWh battery with 25 mm² cables. The off-grid circuit has a two-pole DC fuse.'
+    ]
+  }
+};
+function renderDrawings(){
+  const p=residential;
+  const entry=$('#residential');
+  const views=Object.keys(p.views).map(key=>{
+    const label=t(labels[key]);
+    return '<button class="sheet" data-sheet="'+key+'" aria-haspopup="dialog" aria-label="'+label+' · '+t(p.name)+'">'+
+      '<img loading="lazy" src="'+path(p,key)+'" alt="">'+
+      '<span>'+label+svg('zoom')+'</span></button>';
+  }).join('');
+  entry.innerHTML='<div class="sheet-intro"><div class="sheet-kicker">'+cap(p)+' · '+t(['Gambar teknik','Technical drawings'])+'</div>'+
+    '<h3 id="dual-title">'+t(p.name)+'</h3><p>'+t(p.blurb)+'</p>'+
+    '<button class="text-link" data-sheet="plan" aria-haspopup="dialog" aria-label="'+t(['Lihat detail','View details'])+' · '+t(p.name)+'">'+t(['Lihat detail','View details'])+svg('plus')+'</button></div>'+
+    '<div class="sheets">'+views+'</div>';
+  $$('[data-sheet]',entry).forEach(btn=>btn.onclick=()=>openProject(p,btn.dataset.sheet));
+}
 function path(p,k){return (k==='3d'?p.id:p.id+'-'+k)+'.webp'}
 const dialog=$('#detail'),pan=$('.pan'),drawing=$('#drawing');
 function renderCards(){
@@ -82,7 +124,7 @@ function showView(k){
 }
 function openProject(p,k){
   closeTip();active=p;
-  $('.detail-kicker').textContent=cap(p)+'  ·  '+(p.id==='roof'?t(['Desain awal','Preliminary design']):t(['Gambar kerja','Technical drawings']));
+  $('.detail-kicker').textContent=cap(p)+'  ·  '+(p.stage?t(p.stage):p.id==='roof'?t(['Desain awal','Preliminary design']):t(['Gambar kerja','Technical drawings']));
   $('#detail-name').textContent=t(p.name);
   $('.summary').textContent=t(p.summary);
   $('.views').innerHTML=Object.keys(p.views).map(v=>'<button data-view="'+v+'">'+(v==='3d'?svg('cube'):'')+t(labels[v])+'</button>').join('');
@@ -94,7 +136,10 @@ function openProject(p,k){
 $('.close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 dialog.addEventListener('close',()=>{active=null;drawing.removeAttribute('src')});
-$$('[data-zoom]').forEach(b=>b.onclick=()=>setZoom(b.dataset.zoom==='reset'?1:zoom+(b.dataset.zoom==='in'?1:-1)));
+$$('[data-zoom]').forEach(b=>b.onclick=()=>{
+  setZoom(b.dataset.zoom==='reset'?1:zoom+(b.dataset.zoom==='in'?1:-1));
+  if(b.disabled) $('.views [aria-pressed="true"]').focus({preventScroll:true});
+});
 let drag=null;
 pan.addEventListener('pointerdown',e=>{
   if(e.pointerType!=='mouse'||zoom===1)return;
@@ -179,7 +224,7 @@ function language(l){
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   $$('[data-cv]').forEach(a=>a.href='CV-Husen-'+lang.toUpperCase()+'.pdf');
   const book=$('[data-book]');if(book)book.href=t(['Portofolio-Husen-ID.pdf','Portfolio-Husen-EN.pdf']);
-  renderCards();navUpdate();
+  renderCards();renderDrawings();navUpdate();
 }
 $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
   language(b.dataset.lang);
