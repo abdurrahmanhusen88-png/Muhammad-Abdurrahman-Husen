@@ -61,8 +61,8 @@ const residential = {
       'The elevation shows the off-grid inverter on the left and the hybrid inverter on the right. The horizontal cable raceway runs above the batteries and protection panels.'
     ],
     sld:[
-      'Setiap sistem memiliki baterai 5 kWh dengan kabel 25 mm². Fuse DC off-Grid menggunakan dua kutub.',
-      'Each system has a 5 kWh battery with 25 mm² cables. The off-grid circuit has a two-pole DC fuse.'
+      'Setiap sistem memiliki baterai 5 kWh dengan kabel 25 mm². Fuse DC hanya terpasang pada sistem off-grid.',
+      'Each system has a 5 kWh battery with 25 mm² cables. The off-grid circuit has a DC fuse.'
     ]
   }
 };
