@@ -167,18 +167,32 @@ document.addEventListener('keydown',e=>{
     if(nav.classList.contains('open')){toggleMenu(false);menu.focus()}
   }
 });
+// Only recalculate section bounds after a layout change, never for each scroll event.
+const sections=$$('main>section'),navItems=$$('nav a');
+let bounds=[],endY=Infinity,selectedSection='';
 function navUpdate(){
+  const y=window.scrollY;
   let id='home';
-  $$('main>section').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.3)id=s.id});
-  if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-2)id='contact';
-  $$('nav a').forEach(a=>{
+  for(const bound of bounds)if(y>bound.start)id=bound.id;
+  if(y>=endY)id='contact';
+  if(selectedSection===id)return;
+  selectedSection=id;
+  navItems.forEach(a=>{
     const selected=a.hash==='#'+id;
     a.classList.toggle('current',selected);
     if(selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')
-  })
+  });
 }
+function measureNav(){
+  const dy=scrollY-innerHeight*.30;
+  bounds=sections.map(s=>({start:s.getBoundingClientRect().top+dy,id:s.id}));
+  endY=document.documentElement.scrollHeight-innerHeight-2;
+  navUpdate();
+}
+const sizeMonitor=new ResizeObserver(measureNav);
+sections.forEach(s=>sizeMonitor.observe(s));
 window.addEventListener('scroll',navUpdate,{passive:true});
-window.addEventListener('resize',navUpdate);
+window.addEventListener('resize',measureNav);
 const items=$$('[data-en],[data-label],[data-alt]').map(el=>{
   const key=el.hasAttribute('data-label')?'aria-label':el.hasAttribute('data-alt')?'alt':null;
   return {el,key,id:key?el.getAttribute(key):el.textContent,en:el.dataset.en||el.dataset.label||el.dataset.alt}
