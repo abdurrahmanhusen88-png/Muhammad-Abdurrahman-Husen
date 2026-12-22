@@ -113,7 +113,7 @@ function showView(k){
   setZoom(1);
 }
 function openProject(p,k){
-  closeTip();active=p;
+  active=p;
   $('.detail-kicker').textContent=cap(p)+'  ·  '+(p.stage?t(p.stage):p.id==='roof'?t(['Desain awal','Preliminary design']):t(['Gambar kerja','Technical drawings']));
   $('#detail-name').textContent=t(p.name);
   $('.summary').textContent=t(p.summary);
@@ -153,29 +153,6 @@ dialog.onkeydown=e=>{
     if(e.target.closest('.views'))$('.views button[aria-pressed="true"]').focus();
   }
 };
-const tip=$('#popover');
-let selectedSpot;
-function closeTip(){
-  tip.hidden=true;selectedSpot=null;
-  $$('.spot').forEach(x=>x.setAttribute('aria-expanded','false'));
-}
-function placeTip(){
-  if(!selectedSpot)return;
-  const half=tip.offsetWidth/2+10;
-  tip.style.left=Math.max(half,Math.min(selectedSpot.offsetLeft,$('.stage').offsetWidth-half))+'px';
-  tip.style.top=selectedSpot.offsetTop-32+'px';
-}
-$$('.spot').forEach(b=>b.addEventListener('click',()=>{
-  if(b===selectedSpot){closeTip();return}
-  closeTip();selectedSpot=b;b.setAttribute('aria-expanded','true');
-  const isPanel=b.dataset.part==='module';
-  const info=isPanel?['PV layout menunjukkan posisi 35 modul pada dua sisi atap.','See how 35 modules are arranged on two roof slopes.']:['Tampak samping menunjukkan sudut panel dan posisi tumpuan.','See the module tilt and support locations in the side view.'];
-  tip.innerHTML='<strong>'+b.getAttribute('aria-label')+'</strong><p>'+t(info)+'</p><button>'+t(['Lihat gambar teknik','View drawing'])+'</button>';
-  $('button',tip).onclick=()=>{b.focus({preventScroll:true});openProject(projects[isPanel?0:2],isPanel?'plan':'side')};
-  tip.hidden=false;placeTip();
-  b.after(tip);
-}));
-window.addEventListener('resize',placeTip);
 const menu=$('.menu'),nav=$('nav');
 function toggleMenu(v){
   nav.classList.toggle('open',v);menu.setAttribute('aria-expanded',v);
@@ -183,12 +160,10 @@ function toggleMenu(v){
 }
 menu.onclick=()=>toggleMenu(!nav.classList.contains('open'));
 document.addEventListener('click',e=>{
-  if(!e.target.closest('.spot,#popover'))closeTip();
   if(!e.target.closest('.menu'))toggleMenu(false)
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
-    if(selectedSpot){selectedSpot.focus({preventScroll:true});closeTip()}
     if(nav.classList.contains('open')){toggleMenu(false);menu.focus()}
   }
 });
@@ -209,12 +184,13 @@ const items=$$('[data-en],[data-label],[data-alt]').map(el=>{
   return {el,key,id:key?el.getAttribute(key):el.textContent,en:el.dataset.en||el.dataset.label||el.dataset.alt}
 });
 function language(l){
-  closeTip();lang=l==='en'?'en':'id';document.documentElement.lang=lang;
+  lang=l==='en'?'en':'id';document.documentElement.lang=lang;
   items.forEach(i=>{if(i.key)i.el.setAttribute(i.key,i[lang]);else i.el.textContent=i[lang]});
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
   $$('[data-cv]').forEach(a=>a.href='CV-Husen-'+lang.toUpperCase()+'.pdf?v=3');
   const book=$('[data-book]');if(book)book.href=t(['Portofolio-Husen-ID.pdf','Portfolio-Husen-EN.pdf'])+'?v=3';
   renderCards();navUpdate();
+  document.dispatchEvent(new Event("portfolio-language"));
 }
 $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
   language(b.dataset.lang);

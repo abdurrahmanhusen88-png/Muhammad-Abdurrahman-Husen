@@ -23,9 +23,10 @@ layout: null
 <link rel="canonical" href="{{ '/' | absolute_url }}">
 <link rel="icon" type="image/svg+xml" href="symbol.svg">
 <link rel="preload" as="font" type="font/woff" crossorigin href="Manrope_700Bold.woff">
-<link rel="preload" as="image" href="solar.webp">
-<link rel="stylesheet" href="style.css?v=3">
-<script src="portfolio.js?v=3" defer></script>
+<link rel="preload" as="image" href="pv-start.webp">
+<link rel="stylesheet" href="style.css?v=4">
+<script src="portfolio.js?v=4" defer></script>
+<script src="tour.js?v=4" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -72,11 +73,27 @@ layout: null
 </header>
 <main>
 <section class="hero" id="home">
+ <div class="walk">
   <div class="stage">
-    <img class="sun" src="solar.webp" width="1920" height="820" alt="Ilustrasi panel surya dan dudukan di atap logam" data-alt="Illustration of a solar array on a metal roof" fetchpriority="high">
-    <button class="spot module" data-part="module" aria-label="PV layout" data-label="PV layout" aria-expanded="false" aria-controls="popover"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
-    <button class="spot mount" data-part="mount" aria-label="Detail dudukan panel" data-label="Mounting detail" aria-expanded="false" aria-controls="popover"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
-    <div id="popover" hidden></div>
+    <div class="lens">
+      <img class="sun" src="pv-start.webp" width="1248" height="832" fetchpriority="high" alt="Ilustrasi 3D PLTS atap 5,04 kWp dengan delapan modul" data-alt="3D illustration of a 5.04 kWp rooftop array with eight modules">
+      <canvas width="1248" height="832" aria-hidden="true"></canvas>
+    </div>
+    <button class="callout" type="button" aria-haspopup="dialog">
+      <span class="tag">630 Wp</span>
+      <span class="pin"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></span>
+    </button>
+    <div class="film-nav" role="group" aria-label="Tur 3D proyek 5,04 kWp" data-label="5.04 kWp project in 3D">
+      <button class="play" aria-label="Putar tur 3D" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-shape" d="M7 5a1 1 0 0 1 1.5-.9l12 7a1 1 0 0 1 0 1.8l-12 7A1 1 0 0 1 7 19Z"/><path class="pause-shape" d="M5 5h5v14H5zm9 0h5v14h-5z"/></svg>
+      </button>
+      <div class="steps">
+        <button type="button" data-stop="0" aria-pressed="true" data-en="PV modules">Modul PV</button>
+        <button type="button" data-stop="1" aria-pressed="false" data-en="Mounting">Dudukan</button>
+        <button type="button" data-stop="2" aria-pressed="false">PV layout</button>
+        <div class="film-progress" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
   </div>
   <div class="wrap hero-inner">
     <div class="role"><svg class="icon" aria-hidden="true"><use href="#solar-panel"/></svg>PV Engineer</div>
@@ -91,6 +108,13 @@ layout: null
     </div>
     <div class="personal"><span><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Jakarta, Indonesia</span><i></i><a href="https://www.linkedin.com/in/muhammadabdurrahmanhusen/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#li"/></svg>LinkedIn</a></div>
   </div>
+  <div class="walk-foot wrap">
+    <button type="button" class="scroll-cue">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
+      <span data-en="Scroll to explore">Gulir untuk menjelajah</span>
+    </button>
+  </div>
+ </div>
 </section>
 <section id="projects" class="wrap section">
   <div class="section-head">
