@@ -7,7 +7,7 @@ layout: null
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Abdurrahman Husen — PV Engineer</title>
-<meta name="description" content="Portofolio Muhammad Abdurrahman Husen, PV Engineer di Jakarta. Lihat tata letak PLTS, detail mounting, diagram satu garis, dan pengalaman kerja.">
+<meta name="description" content="Portofolio Muhammad Abdurrahman Husen, PV Engineer di Jakarta. Lihat empat proyek PLTS, PV layout, BoS (Balance of System), dan Single Line Diagram.">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, noarchive">
 <meta property="og:title" content="Muhammad Abdurrahman Husen | Solar PV Portfolio">
@@ -24,8 +24,8 @@ layout: null
 <link rel="icon" type="image/svg+xml" href="symbol.svg">
 <link rel="preload" as="font" type="font/woff" crossorigin href="Manrope_700Bold.woff">
 <link rel="preload" as="image" href="solar.webp">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="portfolio.js?v=2" defer></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script src="portfolio.js?v=3" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -74,7 +74,7 @@ layout: null
 <section class="hero" id="home">
   <div class="stage">
     <img class="sun" src="solar.webp" width="1920" height="820" alt="Ilustrasi panel surya dan dudukan di atap logam" data-alt="Illustration of a solar array on a metal roof" fetchpriority="high">
-    <button class="spot module" data-part="module" aria-label="Tata letak modul surya" data-label="Solar module layout" aria-expanded="false" aria-controls="popover"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+    <button class="spot module" data-part="module" aria-label="PV layout" data-label="PV layout" aria-expanded="false" aria-controls="popover"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
     <button class="spot mount" data-part="mount" aria-label="Detail dudukan panel" data-label="Mounting detail" aria-expanded="false" aria-controls="popover"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
     <div id="popover" hidden></div>
   </div>
@@ -83,7 +83,7 @@ layout: null
     <h1>Muhammad <br>Abdurrahman Husen</h1>
     <details class="about">
       <summary lang="en">About Me<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <p data-en="I’m based in Jakarta and work as a PV Engineer at LEIN Power. I hold a degree in Power Plant Engineering from PENS. I design solar arrays and mounting structures and review preliminary system calculations.">Saya bekerja sebagai PV Engineer di LEIN Power dan berdomisili di Jakarta. Saya lulusan D4 Sistem Pembangkit Energi dari PENS. Pekerjaan saya mencakup desain tata letak modul surya, struktur dudukan, dan pemeriksaan perhitungan awal PLTS.</p>
+      <p data-en="I’m based in Jakarta and work as a PV Engineer at LEIN Power. I hold a degree in Power Plant Engineering from PENS. I design solar arrays and mounting structures and review preliminary system calculations.">Saya bekerja sebagai PV Engineer di LEIN Power dan berdomisili di Jakarta. Saya lulusan D4 Sistem Pembangkit Energi dari PENS. Saya membuat PV layout, merancang struktur dudukan, dan memeriksa perhitungan awal PLTS.</p>
     </details>
     <div class="actions">
       <a class="button primary" href="#projects"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span data-en="View Projects">Lihat Proyek</span></a>
@@ -101,7 +101,6 @@ layout: null
     </div>
   </div>
   <div class="project-grid" id="cards"></div>
-  <article id="residential" data-project="dual" aria-labelledby="dual-title"></article>
   <div class="project-bottom"><p class="note" data-en="The 3D views illustrate design concepts. The technical drawings are excerpts from my project documents, with client details removed.">Visual 3D mengilustrasikan rancangan. Gambar teknik merupakan cuplikan dokumen proyek yang saya kerjakan, tanpa identitas klien.</p>
     <a href="Portofolio-Husen-ID.pdf" class="text-link" download data-book><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="Download portfolio (PDF)">Unduh portofolio (PDF)</span></a>
   </div>
@@ -118,7 +117,7 @@ layout: null
         <div class="period" data-en="Sep 2026 – Present">Sep 2026 – Sekarang</div>
         <h3>PV Engineer</h3>
         <div class="company">LEIN Power</div>
-        <p data-en="I design PV layouts and mounting structures in AutoCAD and SketchUp to fit each site. I use AI to assist with drafting, 3D modeling and preliminary calculations, then check the results against project requirements.">Saya merancang tata letak modul dan struktur dudukan PLTS di AutoCAD dan SketchUp sesuai kondisi lokasi. Saya menggunakan AI untuk membantu menggambar, membuat model 3D, dan melakukan perhitungan awal. Setiap hasil saya periksa berdasarkan persyaratan proyek sebelum digunakan.</p>
+        <p data-en="I design PV layouts and mounting structures in AutoCAD and SketchUp to fit each site. I use AI to assist with drafting, 3D modeling and preliminary calculations, then check the results against project requirements.">Saya membuat PV layout dan merancang struktur dudukan PLTS sesuai kondisi lokasi dengan AutoCAD dan SketchUp. Saya menggunakan AI untuk membantu menggambar, membuat model 3D, dan melakukan perhitungan awal. Setiap hasil saya periksa berdasarkan persyaratan proyek sebelum digunakan.</p>
         <p data-en="I prepare bills of quantities (BoQ), review inverter and mounting specifications, and help the engineering team resolve technical issues. I keep drawings, specifications and service records traceable to user requirements (URS).">Saya menyusun daftar kuantitas material (BoQ), meninjau spesifikasi inverter dan dudukan, serta membantu tim teknik mengatasi kendala proyek. Saya juga mengelola gambar, spesifikasi, dan catatan servis agar dapat ditelusuri sesuai persyaratan pengguna (URS).</p>
       </article>
       <article>
@@ -131,7 +130,7 @@ layout: null
         <div class="period">Apr 2025 – Jun 2025</div>
         <h3 data-en="Trainee, Solar Panel Off-Grid Installation">Peserta Pelatihan Instalasi PLTS Off-Grid</h3>
         <div class="company">UPT BLK Surabaya</div>
-        <p data-en="I designed off-grid PV systems in PVsyst and drew single-line diagrams in FluidSIM. I installed wiring and measured AC/DC voltage, current and load to check performance and diagnose faults, following occupational safety procedures.">Saya merancang PLTS off-grid di PVsyst dan membuat diagram satu garis di FluidSIM. Saya memasang kabel serta mengukur tegangan, arus AC/DC, dan beban untuk menguji kinerja dan mencari sumber gangguan sesuai prosedur K3.</p>
+        <p data-en="I designed off-grid PV systems in PVsyst and drew single-line diagrams in FluidSIM. I installed wiring and measured AC/DC voltage, current and load to check performance and diagnose faults, following occupational safety procedures.">Saya merancang PLTS off-grid di PVsyst dan membuat Single Line Diagram di FluidSIM. Saya memasang kabel serta mengukur tegangan, arus AC/DC, dan beban untuk menguji kinerja dan mencari sumber gangguan sesuai prosedur K3.</p>
       </article>
     </div>
   </div>
@@ -140,9 +139,9 @@ layout: null
   <h2 data-en="Skills &amp; Education">Keahlian &amp; Pendidikan</h2>
   <div class="skills-grid">
     <article><svg class="icon" aria-hidden="true"><use href="#draft"/></svg><h3 data-en="Design &amp; Drafting">Desain &amp; Gambar Teknik</h3>
-    <p data-en="PV layouts, mounting details, construction drawings and cable routing.">Tata letak modul, detail struktur dudukan, gambar kerja konstruksi, dan jalur kabel.</p><span>AutoCAD · SketchUp · Inventor</span></article>
+    <p data-en="PV layouts, mounting details, construction drawings and cable routing.">PV layout, detail struktur dudukan, gambar konstruksi, dan jalur kabel.</p><span>AutoCAD · SketchUp · Inventor</span></article>
     <article><svg class="icon" aria-hidden="true"><use href="#bolt"/></svg><h3 data-en="Electrical Systems">Sistem Kelistrikan</h3>
-    <p data-en="PV simulation, single-line diagrams, inverter integration and AC/DC measurements.">Simulasi PLTS, diagram satu garis, integrasi inverter, dan pengukuran AC/DC.</p><span>PVsyst · FluidSIM</span></article>
+    <p data-en="PV simulation, Single Line Diagram, BoS (Balance of System), inverter integration and AC/DC measurements.">Simulasi PLTS, Single Line Diagram, BoS (Balance of System), integrasi inverter, dan pengukuran AC/DC.</p><span>PVsyst · FluidSIM</span></article>
     <article><svg class="icon" aria-hidden="true"><use href="#book"/></svg><h3 data-en="Project Documentation">Dokumentasi Proyek</h3>
     <p data-en="Material takeoffs, specification reviews, drawing management and service records.">Perhitungan kebutuhan material, pemeriksaan spesifikasi, pengelolaan gambar, dan pencatatan servis.</p><span data-en="Bill of Quantities · Document control">BoQ · Pengendalian dokumen</span></article>
   </div>

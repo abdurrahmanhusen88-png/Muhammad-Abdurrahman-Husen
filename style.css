@@ -92,15 +92,16 @@ nav a.current:after{transform:scaleX(1)}
 .switcher button:hover,.views button:hover{color:var(--blue)}
 .switcher button .icon,.views button .icon{width:1.12rem;height:1.12rem}
 .project-grid,.skills-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.15rem,1.9vw,2rem)}
-.project{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.project-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(1.1rem,1.6vw,1.55rem);row-gap:2.65rem}
+.project{scroll-margin-top:1.25rem;position:relative;display:flex;flex-direction:column;align-items:flex-start}
 .cover{margin-bottom:1.3rem;width:100%;border-radius:1rem;background:#e3ebf6;overflow:hidden;aspect-ratio:1.5;position:relative}
 .cover img{object-fit:cover;width:100%;height:100%;transition:transform .5s cubic-bezier(.21,.67,.18,1)}
 .capacity{position:absolute;top:1rem;left:1rem;font-weight:700;font-size:.85rem;background:#fffffff2;box-shadow:0 2px 8px #001f4410;letter-spacing:-.025em;padding:.33rem .72rem;border-radius:.44rem}
 .project-grid.cad .cover{background:#fff;border:1px solid var(--border)}
 .project-grid.cad img{object-fit:contain;padding:3.25rem 1rem .8rem}
 .project-grid.cad .capacity{background:var(--soft);box-shadow:none}
-.project h3{margin-bottom:.5rem;font-size:clamp(1.23rem,1.54vw,1.52rem)}
-.project p{line-height:1.64;letter-spacing:-.015em;margin-bottom:1.08rem;max-width:42ch}
+.project h3{margin-bottom:.5rem;font-size:clamp(1.125rem,1.42vw,1.3rem)}
+.project p{text-wrap:pretty;line-height:1.6;letter-spacing:-.015em;margin-bottom:1.08rem;max-width:42ch}
 .view-link,.text-link{margin-top:auto;display:inline-flex;align-items:center;color:var(--blue);padding:.28rem 0}
 .view-link:after{content:"";position:absolute;inset:0}
 .view-link .icon{stroke-width:2.15}
@@ -168,6 +169,10 @@ dialog::backdrop{background:rgba(6,20,42,.62);backdrop-filter:blur(4px)}
 .caption{margin-top:.95rem;font-size:.95rem;color:#34475f}
 @media(min-width:1680px){.hero{overflow:hidden}.stage{max-width:2000px;left:50%;transform:translateX(-50%)}.hero{background:linear-gradient(90deg,#f7fbff 0%,#f7fbff 50%,#93c3ef 80%,#78ade2 100%)}}
 @media(min-width:2000px){.stage{mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 95%,transparent)}}
+@media(max-width:1179px){
+  .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(1.5rem,3vw,2.2rem)}
+  .project h3{font-size:1.35rem}
+}
 @media(max-width:1120px){
   :root{--side:5.1vw;--head:4.7rem}
   nav{left:.5vw;gap:1.58rem}
@@ -243,8 +248,9 @@ dialog::backdrop{background:rgba(6,20,42,.62);backdrop-filter:blur(4px)}
   footer{flex-wrap:wrap;gap:.55rem}
   .dialog-inner{max-height:95dvh;--gutter:1.1rem}
   .detail-top{padding-top:1.3rem}
-  .views{gap:.35rem}
-  .views button{padding:.55rem .65rem}
+  .views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem}
+  .views button{padding:.52rem .3rem;white-space:normal;text-wrap:balance;font-size:.82rem}
+  .views button[data-view=side]{grid-column:1/-1;order:1}
   .pan{height:clamp(16rem,40dvh,26rem)}
   .pan.cad img{padding:.7rem .5rem 3.3rem}
   .zoom-tools{bottom:.6rem;right:.6rem}
@@ -265,37 +271,6 @@ dialog::backdrop{background:rgba(6,20,42,.62);backdrop-filter:blur(4px)}
   .switcher button{padding:.53rem .5rem}
   .hero-inner{padding-top:2.25rem}
   .spot{width:1.9rem;height:1.9rem}
-}
-
-/* Three CAD excerpts from the same residential PV drawing set. */
-#residential{display:grid;grid-template-columns:1fr 2.06fr;align-items:center;gap:clamp(1.15rem,1.9vw,2rem);border-top:1px solid var(--border);padding-top:2.1rem;margin-top:2.1rem;scroll-margin-top:1.25rem}
-.sheet-kicker{font:400 .85rem/1.5 Mono,monospace;color:var(--deep)}
-.sheet-intro h3{font-size:clamp(1.3rem,1.65vw,1.6rem);margin:.42rem 0 .5rem}
-.sheet-intro p{letter-spacing:-.015em;line-height:1.64;max-width:42ch}
-.sheet-intro button{margin-top:.85rem}
-.sheets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.6rem,1.1vw,1.2rem)}
-.sheet{background:#fff;overflow:hidden;display:flex;flex-direction:column;border:1px solid #d6e0ed;border-radius:.8rem;text-align:left;min-width:0}
-.sheet img{display:block;object-fit:contain;padding:.8rem;aspect-ratio:1.36;width:100%;flex:none}
-.sheet span{display:flex;align-items:center;justify-content:space-between;gap:.3rem;background:var(--soft);width:100%;flex:auto;padding:.76rem .85rem;color:#1a3758;font-size:.86rem;font-weight:700;letter-spacing:-.02em;border-top:1px solid #e0e9f4}
-.sheet .icon{color:var(--blue);width:1rem;height:1rem}
-.sheet:is(:hover,:focus-visible){border-color:var(--blue);box-shadow:0 4px 16px #1554a110}
-.sheet:is(:hover,:focus-visible) span{color:var(--deep);background:#eaf3ff}
-@media(max-width:980px){
- #residential{grid-template-columns:minmax(0,1fr);gap:1.1rem}
- .sheet-intro p{max-width:66ch}
-}
-@media(max-width:740px){
- #residential{margin-top:2.05rem;padding-top:2rem}
- .sheet-intro h3{font-size:1.4rem}
- .sheet-intro button{margin-top:.6rem}
- .sheet span{font-size:.8rem;padding:.65rem .55rem}
- .sheet img{padding:.55rem;aspect-ratio:1.22}
-}
-@media(max-width:530px){
- .sheets{grid-template-columns:1fr;gap:.6rem}
- .sheet{flex-direction:row;border-radius:.68rem}
- .sheet img{width:29%;padding:.44rem;aspect-ratio:1.45}
- .sheet span{font-size:.91rem;padding:.84rem .85rem;border-left:1px solid var(--border);border-top:none}
 }
 
 @media(prefers-reduced-motion:reduce){

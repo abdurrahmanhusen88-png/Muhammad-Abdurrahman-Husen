@@ -6,52 +6,55 @@ let lang='id', mode='3d', active=null, currentView=null, zoom=1;
 const t=pair=>pair[lang==='en'?1:0];
 const cap=p=>(lang==='en'?p.power:p.power.replace('.',','))+' kWp';
 const labels={
- '3d':['Visual 3D','3D view'],plan:['Tata letak PV','PV layout'],side:['Tampak samping','Side view'],
- inverter:['Inverter','Inverter'],sld:['Diagram satu garis','Single-line diagram']
+ '3d':['Visual 3D','3D view'],plan:['PV layout','PV layout'],side:['Tampak samping','Side view'],
+ inverter:['BoS (Balance of System)','BoS (Balance of System)'],sld:['Single Line Diagram','Single Line Diagram']
 };
 const projects=[
  {id:'roof',power:'21.35',name:['PLTS Atap Spandek','Metal Roof PV System'],first:'plan',
- blurb:['Desain awal 35 modul pada dua sisi atap, dengan sistem dudukan L-feet.','Preliminary design for 35 modules across two roof slopes using L-foot mounts.'],
+ blurb:['Desain awal 35 modul di dua sisi atap dengan dudukan L-feet.','Preliminary design for 35 modules across two roof slopes using L-foot mounts.'],
  summary:['Saya menyusun desain awal untuk atap spandek berukuran 30 × 16 m. Rancangan ini menempatkan 35 modul JA Solar 610 Wp pada dua sisi atap, dengan kapasitas maksimum 21,35 kWp.','I prepared a preliminary layout for a 30 × 16 m metal roof. The design places 35 JA Solar 610 Wp modules across two slopes for a maximum array capacity of 21.35 kWp.'],
  views:{
  '3d':['Ilustrasi 3D susunan modul di kedua sisi bubungan. Bentuk bangunan dan fasad hanya untuk konteks.','3D illustration of the array on both sides of the ridge. The building and façade are shown for context.'],
- plan:['Denah menunjukkan posisi modul terhadap bubungan, jarak antarbidang modul, serta batas tepi atap.','The plan shows module placement relative to the ridge, spacing between module groups and roof edge clearances.'],
- sld:['Saya membagi 35 modul menjadi dua string berisi 18 dan 17 modul. Diagram menelusuri sambungan dari kotak distribusi DC ke inverter, panel AC, dan beban.','I split the 35 modules into strings of 18 and 17. The diagram traces the circuit from DC distribution through the inverter and AC distribution board to the load.'],
+ plan:['PV layout menunjukkan posisi modul terhadap bubungan, jarak antarbidang modul, serta batas tepi atap.','The plan shows module placement relative to the ridge, spacing between module groups and roof edge clearances.'],
+ sld:['Saya membagi 35 modul menjadi dua string berisi 18 dan 17 modul. Single Line Diagram menunjukkan sambungan dari kotak distribusi DC ke inverter, panel AC, dan beban.','I split the 35 modules into strings of 18 and 17. The diagram traces the circuit from DC distribution through the inverter and AC distribution board to the load.'],
  inverter:['Tampak depan memperlihatkan jalur kabel antara inverter, kotak penggabung DC dan AC, panel distribusi utama, serta panel yang sudah ada.','This elevation shows the cable raceway linking the inverter, DC and AC combiners, main distribution board and existing panel.']
  }},
  {id:'hybrid',power:'7.56',name:['PLTS Hybrid dengan Baterai','Hybrid PV & Battery Storage'],first:'inverter',
- blurb:['Penataan inverter 6 kW, baterai 10 kWh, dan perangkat proteksi untuk dua string modul.','Equipment layout for a 6 kW inverter, 10 kWh battery and protection devices serving two PV strings.'],
- summary:['Saya menggambar dua string, masing-masing berisi enam modul Trina Solar 630 Wp. Gambar kerja menghubungkan denah modul dengan posisi inverter 6 kW, baterai 10 kWh, dan perangkat proteksi.','I drafted two strings of six Trina Solar 630 Wp modules each. The drawings link the array layout to a 6 kW inverter, 10 kWh battery and protection devices.'],
+ blurb:['Penataan inverter 6 kW, baterai 10 kWh, dan proteksi dua string modul.','A 6 kW inverter, a 10 kWh battery and protection for two PV strings.'],
+ summary:['Saya menggambar dua string, masing-masing berisi enam modul Trina Solar 630 Wp. Gambar BoS menunjukkan posisi inverter 6 kW, baterai 10 kWh, dan perangkat proteksi.','I drafted two strings of six Trina Solar 630 Wp modules each. The drawings link the array layout to a 6 kW inverter, 10 kWh battery and protection devices.'],
  views:{
  '3d':['Ilustrasi 3D area inverter. Penempatan baterai, pengaman, dan jalur kabel mengacu pada tampak depan peralatan.','3D illustration of the inverter area, with battery, protection and raceway positions based on the equipment elevation.'],
  inverter:['Saya menempatkan pengaman DC dan AC di samping inverter. Jalur kabel horizontal memisahkan area inverter dari baterai dan pemutus sirkuitnya.','I placed DC and AC protection beside the inverter. The horizontal raceway separates the inverter area from the battery and its circuit breaker.'],
  plan:['Dua kelompok modul berorientasi lanskap mengapit jalur kabel DC. Potongan samping menunjukkan pertemuan kedua bidang dan detail penjepit.','Two groups of landscape modules flank the DC cable raceway. The section shows where the two planes meet and details the clamps.'],
- sld:['Diagram memperlihatkan dua masukan DC, sambungan baterai, dan jalur AC terpisah menuju jaringan serta beban.','The diagram shows two DC inputs, the battery connection and separate AC paths to the grid and the load.']
+ sld:['Single Line Diagram memperlihatkan dua masukan DC, sambungan baterai, dan jalur AC terpisah menuju jaringan serta beban.','The diagram shows two DC inputs, the battery connection and separate AC paths to the grid and the load.']
  }},
  {id:'rack',power:'5.04',name:['Struktur Dudukan PLTS','Tilted PV Mounting System'],first:'side',
- blurb:['Detail dudukan untuk delapan modul dengan kemiringan 9°–14° dan jalur kabel DC.','Mounting details for eight modules at a 9°–14° tilt, including DC cable routing.'],
- summary:['Saya menyusun delapan modul Trina Solar 630 Wp dalam dua baris. Tampak samping memperjelas posisi tumpuan dan penjepit yang sulit dibaca dari denah saja.','I arranged eight Trina Solar 630 Wp modules in two rows. The side elevation clarifies the support and clamp positions that are difficult to read from the plan alone.'],
+ blurb:['Detail dudukan delapan modul pada kemiringan 9°–14° dan jalur kabel DC.','Mounting details for eight modules at a 9°–14° tilt, including DC cable routing.'],
+ summary:['Saya menyusun delapan modul Trina Solar 630 Wp dalam dua baris. Tampak samping memperjelas posisi tumpuan dan penjepit yang sulit dibaca dari PV layout saja.','I arranged eight Trina Solar 630 Wp modules in two rows. The side elevation clarifies the support and clamp positions that are difficult to read from the plan alone.'],
  views:{
  '3d':['Ilustrasi 3D dua baris modul dengan dudukan miring. Permukaan atap dan sekelilingnya merupakan ilustrasi.','3D illustration of two rows of modules on tilted supports. The roof surface and surroundings are illustrative.'],
  side:['Potongan ini menunjukkan sudut 9°–14°, jarak antartumpuan 1.191 mm, dan detail sambungan rel ke dudukan.','The section shows a 9°–14° tilt, 1,191 mm support spacing and a detail of the rail-to-support connection.'],
- plan:['Setiap baris memuat empat modul dalam orientasi potret. Denah juga menunjukkan jarak antarmodul dan lintasan kabel DC.','Each row contains four portrait modules. The plan also shows the gaps between modules and the DC cable route.'],
+ plan:['Setiap baris memuat empat modul dalam orientasi potret. PV layout juga menunjukkan jarak antarmodul dan lintasan kabel DC.','Each row contains four portrait modules. The plan also shows the gaps between modules and the DC cable route.'],
  inverter:['Tampak depan menunjukkan posisi inverter, pemutus baterai, kotak AC, kotak sekring, dan baterai di bawah jalur kabel.','The elevation locates the inverter, battery breaker, AC box, fuse box and the battery below the raceway.'],
- sld:['Diagram satu garis menghubungkan delapan modul dengan inverter 10 kW dan baterai litium 16 kWh.','The single-line diagram connects the eight modules to a 10 kW inverter and a 16 kWh lithium battery.']
- }}
-];
-const residential = {
+ sld:['Single Line Diagram menghubungkan delapan modul dengan inverter 10 kW dan baterai litium 16 kWh.','The single-line diagram connects the eight modules to a 10 kW inverter and a 16 kWh lithium battery.']
+ }},
+ {
   id:'dual', power:'5.53', first:'plan',
   name:['PLTS Hybrid & Off-Grid','Hybrid & Off-Grid PV'],
   stage:['Gambar untuk ditinjau','Drawings for review'],
   blurb:[
-    'Saya membagi 11 modul di sekeliling void kaca untuk dua inverter yang melayani beban cadangan di lantai berbeda.',
-    'I laid out 11 modules around a skylight for two inverters, each serving backup loads on a different floor.'
+    '11 modul di sekitar void kaca memasok beban cadangan di lantai 2 dan 3.',
+    'Eleven modules around a skylight supply backup loads on two floors.'
   ],
   summary:[
     'Tujuh modul terhubung ke inverter hybrid untuk beban cadangan lantai 2. Empat modul lainnya melayani sistem off-grid di lantai 3. Kedua inverter berdaya 3,6 kW.',
     'Seven modules feed the hybrid inverter for backup loads on level 2. The other four serve the off-grid system on level 3. Both inverters are rated at 3.6 kW.'
   ],
   views:{
+    '3d':[
+      'Posisi 11 modul di sekitar void kaca mengikuti PV layout. Model 3D ini tidak menunjukkan tinggi bangunan yang sebenarnya.',
+      'This 3D illustration follows the PV layout of 11 modules around the skylight. Building heights are illustrative.'
+    ],
     plan:[
       'Hijau menandai tujuh modul hybrid. Merah menandai empat modul off-grid, termasuk O04 di bawah void kaca. Arah utara ke kanan.',
       'Green marks the seven hybrid modules. Red marks the four off-grid modules, including O04 below the skylight on the plan. North points right.'
@@ -65,22 +68,9 @@ const residential = {
       'Each system has a 5 kWh battery with 25 mm² cables. The off-grid circuit has a DC fuse.'
     ]
   }
-};
-function renderDrawings(){
-  const p=residential;
-  const entry=$('#residential');
-  const views=Object.keys(p.views).map(key=>{
-    const label=t(labels[key]);
-    return '<button class="sheet" data-sheet="'+key+'" aria-haspopup="dialog" aria-label="'+label+' · '+t(p.name)+'">'+
-      '<img loading="lazy" src="'+path(p,key)+'" alt="">'+
-      '<span>'+label+svg('zoom')+'</span></button>';
-  }).join('');
-  entry.innerHTML='<div class="sheet-intro"><div class="sheet-kicker">'+cap(p)+' · '+t(['Gambar teknik','Technical drawings'])+'</div>'+
-    '<h3 id="dual-title">'+t(p.name)+'</h3><p>'+t(p.blurb)+'</p>'+
-    '<button class="text-link" data-sheet="plan" aria-haspopup="dialog" aria-label="'+t(['Lihat detail','View details'])+' · '+t(p.name)+'">'+t(['Lihat detail','View details'])+svg('plus')+'</button></div>'+
-    '<div class="sheets">'+views+'</div>';
-  $$('[data-sheet]',entry).forEach(btn=>btn.onclick=()=>openProject(p,btn.dataset.sheet));
-}
+ }
+];
+const viewKeys=p=>['3d','plan','inverter','sld','side'].filter(k=>k in p.views);
 function path(p,k){return (k==='3d'?p.id:p.id+'-'+k)+'.webp'}
 const dialog=$('#detail'),pan=$('.pan'),drawing=$('#drawing');
 function renderCards(){
@@ -88,7 +78,7 @@ function renderCards(){
   grid.classList.toggle('cad',mode==='cad');
   grid.innerHTML=projects.map((p,i)=>{
     const k=mode==='cad'?p.first:'3d';
-    return '<article class="project"><div class="cover"><img src="'+path(p,k)+'" alt="'+t(labels[k])+' · '+t(p.name)+'" width="1260" height="840"><span class="capacity">'+cap(p)+'</span></div><h3>'+t(p.name)+'</h3><p>'+t(p.blurb)+'</p><button class="view-link" aria-haspopup="dialog" aria-label="'+t(['Lihat detail','View details'])+' · '+t(p.name)+'" data-index="'+i+'">'+t(['Lihat detail','View details'])+svg('plus')+'</button></article>'
+    return '<article class="project" data-project="'+p.id+'"'+(p.id==='dual'?' id="residential"':'')+'><div class="cover"><img src="'+path(p,k)+'" alt="'+t(labels[k])+' · '+t(p.name)+'" width="1260" height="840"><span class="capacity">'+cap(p)+'</span></div><h3>'+t(p.name)+'</h3><p>'+t(p.blurb)+'</p><button class="view-link" aria-haspopup="dialog" aria-label="'+t(['Lihat detail','View details'])+' · '+t(p.name)+'" data-index="'+i+'">'+t(['Lihat detail','View details'])+svg('plus')+'</button></article>'
   }).join('');
   $$('.view-link',grid).forEach(b=>b.addEventListener('click',()=>{
     const p=projects[+b.dataset.index];
@@ -127,7 +117,7 @@ function openProject(p,k){
   $('.detail-kicker').textContent=cap(p)+'  ·  '+(p.stage?t(p.stage):p.id==='roof'?t(['Desain awal','Preliminary design']):t(['Gambar kerja','Technical drawings']));
   $('#detail-name').textContent=t(p.name);
   $('.summary').textContent=t(p.summary);
-  $('.views').innerHTML=Object.keys(p.views).map(v=>'<button data-view="'+v+'">'+(v==='3d'?svg('cube'):'')+t(labels[v])+'</button>').join('');
+  $('.views').innerHTML=viewKeys(p).map(v=>'<button data-view="'+v+'">'+(v==='3d'?svg('cube'):'')+t(labels[v])+'</button>').join('');
   $$('.views button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
   if(!dialog.open)dialog.showModal();
   showView(k);
@@ -158,7 +148,7 @@ dialog.onkeydown=e=>{
   if(e.key==='-')setZoom(zoom-1);
   if(e.key==='0')setZoom(1);
   if(['ArrowRight','ArrowLeft'].includes(e.key)&&zoom===1){
-    e.preventDefault();const a=Object.keys(active.views);
+    e.preventDefault();const a=viewKeys(active);
     showView(a[(a.indexOf(currentView)+(e.key==='ArrowRight'?1:-1)+a.length)%a.length]);
     if(e.target.closest('.views'))$('.views button[aria-pressed="true"]').focus();
   }
@@ -179,7 +169,7 @@ $$('.spot').forEach(b=>b.addEventListener('click',()=>{
   if(b===selectedSpot){closeTip();return}
   closeTip();selectedSpot=b;b.setAttribute('aria-expanded','true');
   const isPanel=b.dataset.part==='module';
-  const info=isPanel?['Denah menunjukkan posisi 35 modul pada dua sisi atap.','See how 35 modules are arranged on two roof slopes.']:['Tampak samping menunjukkan sudut panel dan posisi tumpuan.','See the module tilt and support locations in the side view.'];
+  const info=isPanel?['PV layout menunjukkan posisi 35 modul pada dua sisi atap.','See how 35 modules are arranged on two roof slopes.']:['Tampak samping menunjukkan sudut panel dan posisi tumpuan.','See the module tilt and support locations in the side view.'];
   tip.innerHTML='<strong>'+b.getAttribute('aria-label')+'</strong><p>'+t(info)+'</p><button>'+t(['Lihat gambar teknik','View drawing'])+'</button>';
   $('button',tip).onclick=()=>{b.focus({preventScroll:true});openProject(projects[isPanel?0:2],isPanel?'plan':'side')};
   tip.hidden=false;placeTip();
@@ -222,9 +212,9 @@ function language(l){
   closeTip();lang=l==='en'?'en':'id';document.documentElement.lang=lang;
   items.forEach(i=>{if(i.key)i.el.setAttribute(i.key,i[lang]);else i.el.textContent=i[lang]});
   $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
-  $$('[data-cv]').forEach(a=>a.href='CV-Husen-'+lang.toUpperCase()+'.pdf');
-  const book=$('[data-book]');if(book)book.href=t(['Portofolio-Husen-ID.pdf','Portfolio-Husen-EN.pdf']);
-  renderCards();renderDrawings();navUpdate();
+  $$('[data-cv]').forEach(a=>a.href='CV-Husen-'+lang.toUpperCase()+'.pdf?v=3');
+  const book=$('[data-book]');if(book)book.href=t(['Portofolio-Husen-ID.pdf','Portfolio-Husen-EN.pdf'])+'?v=3';
+  renderCards();navUpdate();
 }
 $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
   language(b.dataset.lang);
