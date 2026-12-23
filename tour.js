@@ -25,26 +25,26 @@
   const full=texture(1792,924,(c,w,h)=>{
     for(let m=0;m<4;m++){
       c.save();c.translate(m*448,0);
-      c.fillStyle='#443528';c.fillRect(0,0,444,h);
-      c.fillStyle=ramp(c,0,0,442,200,'#fff0c0','#dac9ac','#ffe5af','#ad8764');c.fillRect(1,1,441,h-2);
-      c.fillStyle='#393426';c.fillRect(5,6,433,h-11);
-      c.fillStyle=ramp(c,15,0,300,h,'#62604d','#34392e','#272e26','#474c38');c.fillRect(8,9,426,906);
+      c.fillStyle='#303030';c.fillRect(0,0,444,h);
+      c.fillStyle=ramp(c,0,0,442,200,'#ffffff','#d0d0d0','#f8f8f8','#8c8c8c');c.fillRect(1,1,441,h-2);
+      c.fillStyle='#2d2d2d';c.fillRect(5,6,433,h-11);
+      c.fillStyle=ramp(c,15,0,300,h,'#4c4c4c','#0b0b0b','#000000','#202020');c.fillRect(8,9,426,906);
       for(let j=0;j<22;j++)for(let k=0;k<6;k++){
         const x=8+k*71,y=9+j*41+(j>=11?4:0);
-        c.fillStyle='rgba(13,18,10,'+(.06+.055*((j*19+k*13)%5))+')';
+        c.fillStyle='rgba(0,0,0,'+(.06+.055*((j*19+k*13)%5))+')';
         c.fillRect(x,y,71,41);
-        c.fillStyle='#f9d29882';c.fillRect(x,y,1.9,41);c.fillRect(x,y,71,1.4);
-        c.fillStyle='#f7ce8b36';for(let n=1;n<6;n++)c.fillRect(x+n*11.83,y,1,41);
-        c.fillStyle='#f9d89e';c.fillRect(x-.5,y,3,2.5);
+        c.fillStyle='#ffffff91';c.fillRect(x,y,1.9,41);c.fillRect(x,y,71,1.4);
+        c.fillStyle='#dfdfdf35';for(let n=1;n<6;n++)c.fillRect(x+n*11.83,y,1,41);
+        c.fillStyle='#ffffff';c.fillRect(x-.5,y,3,2.5);
       }
-      c.fillStyle='#eed7aa';c.fillRect(8,460,426,2);
+      c.fillStyle='#dfdfdf';c.fillRect(8,460,426,2);
       c.restore()
     }
-    c.fillStyle=ramp(c,0,0,w,h,'#fff7cc48','#ce935220','#fff2b603','#ffe4ab2c');c.fillRect(0,0,w,h);
+    c.fillStyle=ramp(c,0,0,w,h,'#ffffff30','#dedede0f','#76767606','#e8e8e822');c.fillRect(0,0,w,h);
     for(const [left,size] of [[850,315],[1190,46],[1390,80]]){
-      c.fillStyle='#fff6ca17';c.beginPath();c.moveTo(left,0);c.lineTo(left+size,0);c.lineTo(left+size-810,h);c.lineTo(left-810,h);c.fill()
+      c.fillStyle='#ffffff20';c.beginPath();c.moveTo(left,0);c.lineTo(left+size,0);c.lineTo(left+size-810,h);c.lineTo(left-810,h);c.fill()
     }
-    c.fillStyle='#ffebc8';c.fillRect(0,0,w,3);
+    c.fillStyle='#f5f5f5';c.fillRect(0,0,w,3);
   });
   // Mip levels avoid shimmer on the cell grid at shallow camera angles.
   const mip=(image,w,h)=>texture(w,h,c=>c.drawImage(image,0,0,w,h));
@@ -54,22 +54,22 @@
     return texture(180,tall?307:150,(c,w,h)=>{
       const rect=(x,y,a,b,col)=>{c.fillStyle=col;c.fillRect(x,y,a,b)};
       const bolt=(x,y,r)=>{
-        c.fillStyle='#392b21';c.beginPath();c.arc(x,y,r+1,0,Math.PI*2);c.fill();
-        c.fillStyle='#ffedbe';c.beginPath();
+        c.fillStyle='#262626';c.beginPath();c.arc(x,y,r+1,0,Math.PI*2);c.fill();
+        c.fillStyle='#f5f5f5';c.beginPath();
         for(let i=0;i<6;i++)c.lineTo(x+Math.cos(i*1.047)*r*.73,y+Math.sin(i*1.047)*r*.73);
-        c.fill();rect(x-2,y-3,5,5,'#644932')
+        c.fill();rect(x-2,y-3,5,5,'#484848')
       };
-      const warm=side?'#f4d6a5':'#b59472',shade=side?'#ad8053':'#66503c';
-      rect(1,h-88,178,88,'#5a4032');rect(3,h-87,174,84,side?'#dbb582':'#927359');
-      rect(4,h-87,171,4,'#ffe7b6');rect(4,h-9,172,6,'#49372180');
-      for(let i=0;i<160;i++)rect(4+(i*13.6)%169,h-12-(i*3.86)%70,1+i%2,1+i%3,'#522d1930');
-      rect(28,h-100,124,12,'#30281e');rect(29,h-99,122,5,warm);
-      rect(65,1,50,h-100,'#36271e');rect(68,3,44,h-104,shade);
-      rect(72,4,34,h-105,warm);rect(75,4,4,h-105,'#fff3cd');
-      rect(83,4,19,h-106,shade);rect(87,5,14,h-108,'#695341');
-      rect(60,0,60,Math.min(49,h-108),'#49392b');rect(63,1,54,Math.min(45,h-112),shade);
-      rect(63,1,9,Math.min(45,h-112),warm);rect(99,1,16,Math.min(45,h-112),warm);
-      bolt(88,22,11);rect(36,h-107,14,8,'#463727');rect(130,h-107,14,8,'#463727');
+      const metal=side?'#f4f4f4':'#9a9a9a',shade=side?'#858585':'#4f4f4f';
+      rect(1,h-88,178,88,'#3f3f3f');rect(3,h-87,174,84,side?'#bdbdbd':'#767676');
+      rect(4,h-87,171,4,'#f0f0f0');rect(4,h-9,172,6,'#32323280');
+      for(let i=0;i<160;i++)rect(4+(i*13.6)%169,h-12-(i*3.86)%70,1+i%2,1+i%3,'#2c2c2c30');
+      rect(28,h-100,124,12,'#212121');rect(29,h-99,122,5,metal);
+      rect(65,1,50,h-100,'#222222');rect(68,3,44,h-104,shade);
+      rect(72,4,34,h-105,metal);rect(75,4,4,h-105,'#fbfbfb');
+      rect(83,4,19,h-106,shade);rect(87,5,14,h-108,'#525252');
+      rect(60,0,60,Math.min(49,h-108),'#353535');rect(63,1,54,Math.min(45,h-112),shade);
+      rect(63,1,9,Math.min(45,h-112),metal);rect(99,1,16,Math.min(45,h-112),metal);
+      bolt(88,22,11);rect(36,h-107,14,8,'#323232');rect(130,h-107,14,8,'#323232');
     });
   }
   const legs=[[leg(false,false),leg(false,true)],[leg(true,false),leg(true,true)]];
@@ -86,20 +86,20 @@
   }
   function deck(){
     const a=3.72,b=4.45;
-    const ground=ramp(ctx,0,H*.34,W*.7,H,'#e6cea8','#f5dfbb','#dac59e','#bb996f');
-    face(-a,-b,-3.6,2*a,2*b,3.6,'#805236','#b47c45',ground);
+    const ground=ramp(ctx,0,H*.34,W*.7,H,'#858585','#c2c2c2','#8b8b8b','#484848');
+    face(-a,-b,-3.6,2*a,2*b,3.6,'#1a1a1a','#2f2f2f',ground);
     for(let i=-3;i<=3;i++){
-      plane(i,-b,0,0,2*b,0,.009,0,0,'#90643744');
-      plane(-a,i,0,2*a,0,0,0,.012,0,'#84502e30')
+      plane(i,-b,0,0,2*b,0,.009,0,0,'#67676744');
+      plane(-a,i,0,2*a,0,0,0,.012,0,'#54545430')
     }
-    for(let i=-3.6;i<3.7;i+=.4)plane(i,-b,-.37,.34,0,0,0,0,-1.4,'#382c23');
-    for(let i=-4.3;i<4.33;i+=.4)plane(a,i,-.37,0,.35,0,0,0,-1.4,'#59412b');
-    face(-a,-b,-.29,2*a,2*b,.28,'#503325','#7e5438',null);
-    face(-a,-b,-.19,2*a,2*b,.18,'#a87147','#dc9b57',null);
-    face(-a,b-.11,0,2*a,.11,.13,'#aa7545','#6a4733','#fff1ba');
-    face(-a,-b,0,.11,2*b,.13,null,'#a6794d','#ffe5a8');
-    face(-a,-b,0,2*a,.11,.12,'#845636','#684734','#ffdfa4');
-    face(a-.11,-b,0,.11,2*b,.12,'#80563c','#896045','#ffefc8');
+    for(let i=-3.6;i<3.7;i+=.4)plane(i,-b,-.37,.34,0,0,0,0,-1.4,'#060606');
+    for(let i=-4.3;i<4.33;i+=.4)plane(a,i,-.37,0,.35,0,0,0,-1.4,'#0f0f0f');
+    face(-a,-b,-.29,2*a,2*b,.28,'#070707','#3f3f3f',null);
+    face(-a,-b,-.19,2*a,2*b,.18,'#444444','#7f7f7f',null);
+    face(-a,b-.11,0,2*a,.11,.13,'#595959','#484848','#ffffff');
+    face(-a,-b,0,.11,2*b,.13,null,'#808080','#ededed');
+    face(-a,-b,0,2*a,.11,.12,'#434343','#484848','#e8e8e8');
+    face(a-.11,-b,0,.11,2*b,.12,'#323232','#5f5f5f','#f8f8f8');
   }
   function rack(y){
     for(const i of [1,0]){
@@ -107,8 +107,8 @@
       for(let k=-2;k<=2;k++){
         const x=k*1.154,l=legs[i];
         if(px(x,v)<-scale*.35||px(x,v)>W+scale*.35)continue;
-        plane(x-.15,v-.15,.158,.3,0,0,0,.30,0,'#cdb48e');
-        plane(x-.09,v-.071,.161,.18,0,0,0,.142,0,'#584536');
+        plane(x-.15,v-.15,.158,.3,0,0,0,.30,0,'#bababa');
+        plane(x-.09,v-.071,.161,.18,0,0,0,.142,0,'#424242');
         // Pre-baked L-section silhouettes include a 158 mm concrete plinth.
         const hh=l[0].height,base=hh-88;
         // Wrap each pair around its own corners, without flattening the post onto the block.
@@ -123,18 +123,18 @@
         ctx.drawImage(l[1],0,0,180,base,0,0,180,base);
         ctx.restore()
       }
-      face(-2.414,v-.041,h-.003,4.828,.082,.069,'#554536','#3d3425','#eac795');
-      face(-2.414,v-.042,h+.052,4.828,.085,.016,'#c4a477','#fcde9a','#ffe7ae');
-      face(-2.414,v-.042,h-.005,4.828,.085,.009,'#a67c59','#fff2c6',null);
-      plane(2.414,v-.025,h+.01,0,.05,0,0,0,.038,'#36281a')
+      face(-2.414,v-.041,h-.003,4.828,.082,.069,'#424242','#2d2d2d','#d0d0d0');
+      face(-2.414,v-.042,h+.052,4.828,.085,.016,'#a9a9a9','#e5e5e5','#efefef');
+      face(-2.414,v-.042,h-.005,4.828,.085,.009,'#828282','#fafafa',null);
+      plane(2.414,v-.025,h+.01,0,.05,0,0,0,.038,'#222222')
     }
     const start=y-1.165, base=.305;
-    face(-2.30,start,base-.049,4.60,0,.05,'#50392a',null,null);
-    plane(-2.30,start,base-.042,4.60,0,0,0,0,.033,'#ad8f71');
-    plane(-2.30,start,base-.013,4.60,0,0,0,0,.011,'#ffe3ad');
-    plane(2.30,start,base-.051,0,2.33,.495,0,0,.051,'#503726');
-    plane(2.30,start,base-.045,0,2.33,.495,0,0,.042,'#d8b376');
-    plane(2.30,start,base-.035,0,2.33,.495,0,0,.006,'#84603a');
+    face(-2.30,start,base-.049,4.60,0,.05,'#363636',null,null);
+    plane(-2.30,start,base-.042,4.60,0,0,0,0,.033,'#949494');
+    plane(-2.30,start,base-.013,4.60,0,0,0,0,.011,'#ececec');
+    plane(2.30,start,base-.051,0,2.33,.495,0,0,.051,'#343434');
+    plane(2.30,start,base-.045,0,2.33,.495,0,0,.042,'#b9b9b9');
+    plane(2.30,start,base-.035,0,2.33,.495,0,0,.006,'#616161');
     const row=scale<114?small:C>scale*.9?oblique:scale<236?half:full;
     const xx=px(-2.30,y+1.165),yy=py(-2.30,y+1.165,.80);
     ctx.save();ctx.setTransform(4.60*X/row.width,4.60*A/row.width,-2.33*Y/row.height,(-2.33*B+.495*C)/row.height,xx,yy);
@@ -143,8 +143,8 @@
       for(const i of [1,0]){
         const v=y+(i?.5955:-.5955),h=i?.681:.428;
         const x=k*1.154;
-        face(x-.038,v-.036,h,.076,.072,.018,'#392819','#674625','#f4d292');
-        plane(x-.012,v-.01,h+.019,.024,0,0,0,.022,0,'#59422d')
+        face(x-.038,v-.036,h,.076,.072,.018,'#222222','#454545','#dadada');
+        plane(x-.012,v-.01,h+.019,.024,0,0,0,.022,0,'#3f3f3f')
       }
     }
   }
@@ -165,10 +165,10 @@
     ctx.clearRect(0,0,W,H);
     deck();
     for(const y of [1.7,-1.7]){
-      plane(-2.32,y-1.43,0,4.65,0,0,.13,1.94,0,'#725436a8');
-      plane(-2.29,y-1.31,0,4.58,0,0,.08,1.89,0,'#3a302454');
+      plane(-2.32,y-1.43,0,4.65,0,0,.13,1.94,0,'#080808a8');
+      plane(-2.29,y-1.31,0,4.58,0,0,.08,1.89,0,'#00000054');
       for(const i of [1,-1])for(let k=-2;k<=2;k++){
-        plane(k*1.154-.15,y+i*.5955-.16,0,.31,0,0,.11,-.28,0,'#44302380')
+        plane(k*1.154-.15,y+i*.5955-.16,0,.31,0,0,.11,-.28,0,'#00000080')
       }
     }
     rack(1.7);rack(-1.7);
@@ -176,7 +176,7 @@
     const point=index===0?[.6,1.45,.50]:index===1?[2.31,-1.1045,.36]:[.58,1.7,.55];
     let x=px(...point)/ratio,y=py(...point)/ratio;
     x=clamp(x,87,W/ratio-87);
-    mat.style.transform='translate3d('+x+'px,'+y+'px,0)';
+    mat.style.transform='translate3d('+Math.round(x)+'px,'+Math.round(y)+'px,0)';
     mat.classList.toggle('below',y-cut<(stacked?64:97));
     const opacity=clamp(Math.min(Math.abs(q-.235),Math.abs(q-.67))*16);
     mat.style.opacity=opacity;

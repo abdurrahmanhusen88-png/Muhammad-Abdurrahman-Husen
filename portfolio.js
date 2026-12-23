@@ -78,7 +78,7 @@ function renderCards(){
   grid.classList.toggle('cad',mode==='cad');
   grid.innerHTML=projects.map((p,i)=>{
     const k=mode==='cad'?p.first:'3d';
-    return '<article class="project" data-project="'+p.id+'"'+(p.id==='dual'?' id="residential"':'')+'><div class="cover"><img src="'+path(p,k)+'" alt="'+t(labels[k])+' · '+t(p.name)+'" width="1260" height="840"><span class="capacity">'+cap(p)+'</span></div><h3>'+t(p.name)+'</h3><p>'+t(p.blurb)+'</p><button class="view-link" aria-haspopup="dialog" aria-label="'+t(['Lihat detail','View details'])+' · '+t(p.name)+'" data-index="'+i+'">'+t(['Lihat detail','View details'])+svg('plus')+'</button></article>'
+    return '<article class="project" data-project="'+p.id+'"'+(p.id==='dual'?' id="residential"':'')+'><div class="cover"><img src="'+path(p,k)+'" alt="'+t(labels[k])+' · '+t(p.name)+'" width="1260" height="840"><span class="capacity">'+cap(p)+'</span></div><h3>'+t(p.name)+'</h3><p>'+t(p.blurb)+'</p><button class="view-link" aria-haspopup="dialog" aria-label="'+t(['Lihat detail','View details'])+' · '+t(p.name)+'" data-index="'+i+'">'+t(['Lihat detail','View details'])+svg('arrow-diag')+'</button></article>'
   }).join('');
   $$('.view-link',grid).forEach(b=>b.addEventListener('click',()=>{
     const p=projects[+b.dataset.index];

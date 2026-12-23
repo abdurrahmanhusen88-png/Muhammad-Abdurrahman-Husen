@@ -8,25 +8,25 @@ layout: null
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Abdurrahman Husen — PV Engineer</title>
 <meta name="description" content="Portofolio Muhammad Abdurrahman Husen, PV Engineer di Jakarta. Lihat empat proyek PLTS, PV layout, BoS (Balance of System), dan Single Line Diagram.">
-<meta name="theme-color" content="#fbf5e9">
+<meta name="theme-color" content="#101010">
 <meta name="robots" content="noindex, noarchive">
 <meta property="og:title" content="Muhammad Abdurrahman Husen | Solar PV Portfolio">
 <meta property="og:description" content="Rooftop PV layouts, mounting details and single-line diagrams for hybrid and off-grid systems by Muhammad Abdurrahman Husen, PV Engineer in Jakarta.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ '/' | absolute_url }}">
-<meta property="og:image" content="{{ '/husen-pv-portfolio.jpg' | absolute_url }}">
-<meta property="og:image:secure_url" content="{{ '/husen-pv-portfolio.jpg' | absolute_url }}">
+<meta property="og:image" content="{{ '/husen-monochrome.jpg' | absolute_url }}">
+<meta property="og:image:secure_url" content="{{ '/husen-monochrome.jpg' | absolute_url }}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Muhammad Abdurrahman Husen, PV Engineer, with a rooftop solar array.">
 <link rel="canonical" href="{{ '/' | absolute_url }}">
-<link rel="icon" type="image/svg+xml" href="symbol.svg?v=5">
-<link rel="preload" as="font" type="font/woff" crossorigin href="lora.woff">
-<link rel="preload" as="image" href="sore.webp">
-<link rel="stylesheet" href="style.css?v=5">
-<script src="portfolio.js?v=5" defer></script>
-<script src="tour.js?v=5" defer></script>
+<link rel="icon" type="image/svg+xml" href="symbol.svg?v=6">
+<link rel="preload" as="font" type="font/woff" crossorigin href="Cormorant.woff">
+<link rel="preload" as="image" href="skyline.webp">
+<link rel="stylesheet" href="style.css?v=6">
+<script src="portfolio.js?v=6" defer></script>
+<script src="tour.js?v=6" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -48,11 +48,13 @@ layout: null
 <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2V5ZM4 19a2 2 0 0 1 2-2h14M8 3v14"/></symbol>
 <symbol id="cap" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM6 12v5q6 5 12 0v-5m4-2v6"/></symbol>
+<symbol id="arrow-diag" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="arrow-long" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol>
 <symbol id="zoom" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
 </svg>
 <header>
   <div class="wrap header-in">
-    <a class="brand" href="#home"><img src="symbol.svg?v=5" width="42" height="42" alt="">Portofolio</a>
+    <a class="brand" href="#home"><img src="symbol.svg?v=6" width="42" height="42" alt="">Portofolio</a>
     <nav id="navigation" aria-label="Navigasi utama" data-label="Main navigation">
       <a class="current" href="#home" data-en="Home">Beranda</a>
       <a href="#projects" data-en="Projects">Proyek</a>
@@ -66,7 +68,7 @@ layout: null
         <button lang="id" data-lang="id" aria-label="Bahasa Indonesia" aria-pressed="true">ID</button><span>/</span>
         <button lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
       </div>
-      <a class="primary button contact-btn" href="#contact"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-en="Contact Me">Hubungi Saya</span></a>
+      <a class="primary button contact-btn" href="#contact"><span data-en="Contact Me">Hubungi Saya</span><svg class="icon" aria-hidden="true"><use href="#arrow-diag"/></svg></a>
       <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="#hamb"/></svg></button>
     </div>
   </div>
@@ -76,7 +78,7 @@ layout: null
  <div class="walk">
   <div class="stage">
     <div class="lens">
-      <img class="sky" src="sore.webp" width="1536" height="1024" fetchpriority="high" alt="">
+      <img class="sky" src="skyline.webp" width="1536" height="1024" fetchpriority="high" alt="">
       <canvas role="img" aria-label="Ilustrasi 3D PLTS atap 5,04 kWp dengan delapan modul" data-label="3D illustration of a 5.04 kWp rooftop array with eight modules"></canvas>
     </div>
     <button class="callout" type="button" aria-haspopup="dialog">
@@ -96,14 +98,14 @@ layout: null
     </div>
   </div>
   <div class="wrap hero-inner">
-    <div class="role"><svg class="icon" aria-hidden="true"><use href="#solar-panel"/></svg>PV Engineer</div>
-    <h1>Muhammad <br>Abdurrahman Husen</h1>
+    <div class="role">PV Engineer</div>
+    <h1>Muhammad <br>Abdurrahman <em>Husen</em></h1>
     <details class="about">
       <summary lang="en">About Me<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
       <p data-en="I’m based in Jakarta and work as a PV Engineer at LEIN Power. I hold a degree in Power Plant Engineering from PENS. I design solar arrays and mounting structures and review preliminary system calculations.">Saya bekerja sebagai PV Engineer di LEIN Power dan berdomisili di Jakarta. Saya lulusan D4 Sistem Pembangkit Energi dari PENS. Saya membuat PV layout, merancang struktur dudukan, dan memeriksa perhitungan awal PLTS.</p>
     </details>
     <div class="actions">
-      <a class="button primary" href="#projects"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg><span data-en="View Projects">Lihat Proyek</span></a>
+      <a class="button primary" href="#projects"><span data-en="View Projects">Lihat Proyek</span><svg class="icon" aria-hidden="true"><use href="#arrow-long"/></svg></a>
       <a class="button secondary" href="CV-Husen-ID.pdf" data-cv download><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="Download CV">Unduh CV</span></a>
     </div>
     <div class="personal"><span><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Jakarta, Indonesia</span><i></i><a href="https://www.linkedin.com/in/muhammadabdurrahmanhusen/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#li"/></svg>LinkedIn</a></div>
@@ -118,7 +120,7 @@ layout: null
 </section>
 <section id="projects" class="wrap section">
   <div class="section-head">
-    <h2 data-en="Selected Projects">Proyek Pilihan</h2>
+    <div class="section-title"><div class="folio" aria-hidden="true">01</div><h2 data-en="Selected Projects">Proyek Pilihan</h2></div>
     <div class="switcher" role="group" aria-label="Tampilan proyek" data-label="Project view">
       <button data-mode="3d" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg><span data-en="3D Views">Visual 3D</span></button>
       <button data-mode="cad" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#draft"/></svg><span data-en="Drawings">Gambar Teknik</span></button>
@@ -132,6 +134,7 @@ layout: null
 <section class="experience" id="experience">
   <div class="wrap resume">
     <div class="experience-left">
+      <div class="folio" aria-hidden="true">02</div>
       <h2 data-en="Experience">Pengalaman</h2>
       <p data-en="I started with off-grid solar installation training, then moved into technical drafting and after-sales support. I now design PV systems at LEIN Power.">Saya mulai dari pelatihan instalasi PLTS off-grid, lalu bekerja di bidang gambar teknik dan layanan purnajual. Kini saya merancang sistem PLTS di LEIN Power.</p>
       <a href="CV-Husen-ID.pdf" class="text-link" data-cv download><svg class="icon" aria-hidden="true"><use href="#download"/></svg><span data-en="Download CV (PDF)">Unduh CV (PDF)</span></a>
@@ -160,7 +163,8 @@ layout: null
   </div>
 </section>
 <section id="skills" class="wrap section skills">
-  <h2 data-en="Skills &amp; Education">Keahlian &amp; Pendidikan</h2>
+  <div class="folio" aria-hidden="true">03</div>
+      <h2 data-en="Skills &amp; Education">Keahlian &amp; Pendidikan</h2>
   <div class="skills-grid">
     <article><svg class="icon" aria-hidden="true"><use href="#draft"/></svg><h3 data-en="Design &amp; Drafting">Desain &amp; Gambar Teknik</h3>
     <p data-en="PV layouts, mounting details, construction drawings and cable routing.">PV layout, detail struktur dudukan, gambar konstruksi, dan jalur kabel.</p><span>AutoCAD · SketchUp · Inventor</span></article>
@@ -173,7 +177,8 @@ layout: null
 </section>
 <section id="contact">
   <div class="wrap">
-    <h2 data-en="Get in Touch">Hubungi Saya</h2>
+    <div class="folio" aria-hidden="true">04</div>
+      <h2 data-en="Get in Touch">Hubungi Saya</h2>
     <p data-en="I’m open to technical drafting and solar PV design roles.">Saya terbuka untuk peluang kerja di bidang gambar teknik dan desain PLTS.</p>
     <div class="contact-options">
       <div class="email-block">
