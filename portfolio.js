@@ -39,12 +39,12 @@ const projects=[
  sld:['Single Line Diagram menghubungkan delapan modul dengan inverter 10 kW dan baterai litium 16 kWh.','The single-line diagram connects the eight modules to a 10 kW inverter and a 16 kWh lithium battery.']
  }},
  {
-  id:'dual', power:'5.53', first:'plan',
+  id:'dual', power:'5.53', first:'inverter', render:'dual-bos',
   name:['PLTS Hybrid & Off-Grid','Hybrid & Off-Grid PV'],
   stage:['Gambar untuk ditinjau','Drawings for review'],
   blurb:[
-    '11 modul di sekitar void kaca memasok beban cadangan di lantai 2 dan 3.',
-    'Eleven modules around a skylight supply backup loads on two floors.'
+    'Dua inverter 3,6 kW dan dua baterai untuk beban cadangan di lantai 2 dan 3.',
+    'Two 3.6 kW inverters and two batteries supply backup power on two floors.'
   ],
   summary:[
     'Tujuh modul terhubung ke inverter hybrid untuk beban cadangan lantai 2. Empat modul lainnya melayani sistem off-grid di lantai 3. Kedua inverter berdaya 3,6 kW.',
@@ -52,8 +52,8 @@ const projects=[
   ],
   views:{
     '3d':[
-      'Posisi 11 modul di sekitar void kaca mengikuti PV layout. Model 3D ini tidak menunjukkan tinggi bangunan yang sebenarnya.',
-      'This 3D illustration follows the PV layout of 11 modules around the skylight. Building heights are illustrative.'
+      'Ilustrasi 3D BoS dengan sistem off-grid di kiri dan hybrid di kanan. Baterai dan panel proteksi terpasang di bawah jalur kabel.',
+      '3D view of the BoS with the off-grid system on the left and the hybrid system on the right. Batteries and protection panels sit below the cable raceway.'
     ],
     plan:[
       'Hijau menandai tujuh modul hybrid. Merah menandai empat modul off-grid, termasuk O04 di bawah void kaca. Arah utara ke kanan.',
@@ -71,14 +71,15 @@ const projects=[
  }
 ];
 const viewKeys=p=>['3d','plan','inverter','sld','side'].filter(k=>k in p.views);
-function path(p,k){return (k==='3d'?p.id:p.id+'-'+k)+'.webp'}
+function path(p,k){return (k==='3d'?(p.render || p.id):p.id+'-'+k)+'.webp'}
+const viewAlt=(p,k)=>(k==='3d' && p.id==='dual' ? t(['Visual 3D BoS dengan dua inverter, dua baterai, dan panel proteksi','3D BoS view with two inverters, two batteries and protection panels']) : t(labels[k]))+' · '+t(p.name);
 const dialog=$('#detail'),pan=$('.pan'),drawing=$('#drawing');
 function renderCards(){
   const grid=$('#cards');
   grid.classList.toggle('cad',mode==='cad');
   grid.innerHTML=projects.map((p,i)=>{
     const k=mode==='cad'?p.first:'3d';
-    return '<article class="project" data-project="'+p.id+'"'+(p.id==='dual'?' id="residential"':'')+'><div class="cover"><img src="'+path(p,k)+'" alt="'+t(labels[k])+' · '+t(p.name)+'" width="1260" height="840"><span class="capacity">'+cap(p)+'</span></div><h3>'+t(p.name)+'</h3><p>'+t(p.blurb)+'</p><button class="view-link" aria-haspopup="dialog" aria-label="'+t(['Lihat detail','View details'])+' · '+t(p.name)+'" data-index="'+i+'">'+t(['Lihat detail','View details'])+svg('arrow-diag')+'</button></article>'
+    return '<article class="project" data-project="'+p.id+'"'+(p.id==='dual'?' id="residential"':'')+'><div class="cover"><img src="'+path(p,k)+'" alt="'+viewAlt(p,k)+'" width="1260" height="840"><span class="capacity">'+cap(p)+'</span></div><h3>'+t(p.name)+'</h3><p>'+t(p.blurb)+'</p><button class="view-link" aria-haspopup="dialog" aria-label="'+t(['Lihat detail','View details'])+' · '+t(p.name)+'" data-index="'+i+'">'+t(['Lihat detail','View details'])+svg('arrow-diag')+'</button></article>'
   }).join('');
   $$('.view-link',grid).forEach(b=>b.addEventListener('click',()=>{
     const p=projects[+b.dataset.index];
@@ -108,7 +109,7 @@ function showView(k){
   $$('.views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===k));
   pan.classList.toggle('cad',k!=='3d');
   drawing.src=path(active,k);
-  drawing.alt=t(labels[k])+' · '+t(active.name);
+  drawing.alt=viewAlt(active,k);
   $('.caption').textContent=t(active.views[k]);
   setZoom(1);
 }
